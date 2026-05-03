@@ -1,0 +1,1 @@
+{"type":"object","properties":{"username":{"type":"string","maxLength":150,"minLength":1},"email":{"type":"string","format":"email"},"password1":{"type":"string","writeOnly":true},"password2":{"type":"string","writeOnly":true}},"required":["email","password1","password2"],"x-readme-ref-name":"Register"}

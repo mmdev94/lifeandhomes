@@ -1,0 +1,24 @@
+config:
+  lifeandhomes-infra:db-password:
+    secure: AAABANW5IOV5r7ljIJl8I9s5ByS+biJXPb2iWbxeOpcCYIEQUquScI5fLRaqBxazOov2I2JdhBl1lw==
+  lifeandhomes-infra:django-secret:
+    secure: AAABAI2ptNW9O1mW4vZlvyrpl+tuxkPTIdz2onxdE+3VJPTJZ9riFZT4OQthA8d6LUlXLRk2Ac9Ytj96kKzCwMhouDlCK3CLcUs0hO9lWBgMT+gH005Yx4bbIgiszlgwy+EvDD+K/3w=
+  lifeandhomes-infra:subdomain: lnh-3FjcpG.box1.dev # Replace with your actual subdomain
+  lifeandhomes-infra:sentry-dsn:
+    secure: AAABAAU85G5kCdSqaJcZEPXffAbpywm1SX0+lpDOnTkrqrNcwgk60Ym1N2ls2OYoWj8pvNCWzgyXnJ/Y8SsE9Q0Z9/s2ESq0r93V7yRmXDnbip68uZ5s7tg5r2J5kOiYxYnDjiW/wBX7mmJt2bImmwVMouuxtMISx6s/z42K6Q==
+  lifeandhomes-infra:frontend-domain: lnh-5niir1.box1.dev
+  lifeandhomes-infra:stripe-test-secret-key:
+    secure: AAABAF7JpcxAXKVkXHOWeLXUVViiEAFc8UqqJ47yjpr3jK7SuF9+ZUd55yg6mRqAfvqQcrgcgjaBVHoLCW9mFD+365pBEZ67VUGvAIjjNUBofpZGP5zxzlaQkzvlhmVjdC0Z0C0Jmq7CIbVnBkuW/cdH0+h7JKOlFpdai8tQguvDGjWYpDcqDfXsCQ==
+  lifeandhomes-infra:stripe-live-secret-key:
+    secure: AAABAHHY9HOwUyBko0Bj/svK8HFFOUfmJIvTUl7D97w=
+  lifeandhomes-infra:stripe-test-public-key:
+    secure: AAABAL/j0HZhNvtpa0wOoXl52YTvBdSxC804NrBwORjrkwh66/kbsRE7lRHFuzHuq/oBPO/qgWmclPqDf7bOiNLGrwyfUBxaDxfr6V9qhEaYDCFKqJLWKsdKTN+7wPucgiOUgsxl/wO0yv+KnzY34qAaNiuu/yiUzOW3cZdokeiaog7LURgXF9ANOQ==
+  lifeandhomes-infra:stripe-live-public-key:
+    secure: AAABAFqhCUuY711l1K1uBYI4e3nJPvSygRKX4NPyz7c=
+  lifeandhomes-infra:stripe-live-mode: "false"
+  lifeandhomes-infra:admin-user:
+    secure: AAABAGDtyA1q0elEhsDB/3Fhw3R3mEL0VGS2WId9MUbyTr+94acb
+  lifeandhomes-infra:admin-pass:
+    secure: AAABAL1/WqZBIx7h06EKuwEYMPfwBRSAzkvUgSvZlCAtUvhy+W3tZmC/jmATPRg+BuAT
+  lifeandhomes-infra:admin-email:
+    secure: AAABANIXZ8tRaefz7G7j49PLSCLW1Axw9jvl8g/O9cgjiD9Fp4PXGDTkmrFBqVKQRrN+vZCI

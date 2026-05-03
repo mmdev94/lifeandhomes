@@ -1,0 +1,1 @@
+export { OfficePropertyDetailsForm } from "./property-details.form";

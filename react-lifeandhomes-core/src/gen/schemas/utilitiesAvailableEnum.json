@@ -1,0 +1,1 @@
+{"enum":["all","electric_only","electric_water","none"],"type":"string","description":"* `all` - All\n* `electric_only` - Electric Only\n* `electric_water` - Electric & Water\n* `none` - None","x-readme-ref-name":"UtilitiesAvailableEnum"}

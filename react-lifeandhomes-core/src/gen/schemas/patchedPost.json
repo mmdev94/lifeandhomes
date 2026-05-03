@@ -1,0 +1,1 @@
+{"type":"object","properties":{"id":{"type":"integer","readOnly":true},"title":{"type":"string","maxLength":255},"content":{"type":"string"},"user":{"type":"integer","readOnly":true}},"x-readme-ref-name":"PatchedPost"}

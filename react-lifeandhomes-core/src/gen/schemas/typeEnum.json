@@ -1,0 +1,1 @@
+{"enum":["In Person","Virtual","Open House","Broker Preview"],"type":"string","description":"* `In Person` - In Person\n* `Virtual` - Virtual\n* `Open House` - Open House\n* `Broker Preview` - Broker Preview","x-readme-ref-name":"TypeEnum"}

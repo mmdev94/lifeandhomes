@@ -1,0 +1,1 @@
+{"enum":["Active","Inactive","Suspended","Terminated"],"type":"string","description":"* `Active` - Active\n* `Inactive` - Inactive\n* `Suspended` - Suspended\n* `Terminated` - Terminated","x-readme-ref-name":"MemberStatusEnum"}

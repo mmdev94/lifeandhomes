@@ -1,0 +1,3 @@
+name: lifeandhomes-infra
+runtime: python
+description: Infrastructure for Django Life & Homes application

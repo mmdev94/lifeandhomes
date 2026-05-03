@@ -1,0 +1,1 @@
+export { LandPropertyDetailsForm } from "./property-details.form";

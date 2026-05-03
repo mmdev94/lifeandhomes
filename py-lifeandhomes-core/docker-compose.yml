@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15.4
+    environment:
+      POSTGRES_DB: lifeandhomes
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lifeandhomes"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - DJANGO_SECRET_KEY=your-local-secret-key-for-testing-only
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/lifeandhomes
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - REDIS_URL=redis://redis:6379/1
+      - HEALTH_CHECK_REDIS_URL=redis://redis:6379/1
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173
+      - CSRF_TRUSTED_ORIGINS=http://localhost:5173
+      - EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+      - FRONTEND_URL=http://localhost:5173
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@example.com}
+      - ADMIN_PASS=${ADMIN_PASS:-admin123}
+      - STRIPE_TEST_SECRET_KEY=${STRIPE_TEST_SECRET_KEY:-}
+      - STRIPE_TEST_PUBLIC_KEY=${STRIPE_TEST_PUBLIC_KEY:-}
+      - STRIPE_LIVE_SECRET_KEY=${STRIPE_LIVE_SECRET_KEY:-}
+      - STRIPE_LIVE_PUBLIC_KEY=${STRIPE_LIVE_PUBLIC_KEY:-}
+      - STRIPE_LIVE_MODE=${STRIPE_LIVE_MODE:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Remove this volumes section for production-like testing
+    volumes:
+      - .:/app
+    # Override the CMD to ensure migrations run
+    command: >
+      sh -c "
+        python manage.py migrate &&
+        python manage.py seed_data &&
+        python manage.py djstripe_sync_models Price Product Customer Subscription WebhookEndpoint &&
+        python manage.py runserver 0.0.0.0:8000
+      "
+
+volumes:
+  postgres_data:
+  redis_data:

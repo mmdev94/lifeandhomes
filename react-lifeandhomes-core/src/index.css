@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+/* Configure dark mode variant for Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  
+  /* Theme colors that reference CSS variables */
+  --color-theme-primary: var(--color-primary);
+  --color-theme-sidebar: var(--color-sidebar);
+  --color-theme-header: var(--color-header);
+  --color-theme-link: var(--color-link);
+  --color-theme-primary-text: white; /* default fallback */
+}
+
+/* Theme color CSS variables */
+:root {
+  /* Default theme colors - will be overridden by ColorThemeProvider */
+  --color-primary: #3b82f6;
+  --color-sidebar: #f4f4f5;
+  --color-header: #ffffff;
+  --color-link: #2563eb;
+}
+
+:root.dark {
+  /* Dark mode defaults */
+  --color-primary: #60a5fa;
+  --color-sidebar: #18181b;
+  --color-header: #18181b;
+  --color-link: #60a5fa;
+}
+
+/* Base styles for html element */
+html {
+  @apply text-zinc-950 antialiased lg:bg-zinc-100;
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  @apply bg-zinc-900 text-white lg:bg-zinc-950;
+}
+
+/* Configure Tailwind v4 dark mode */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+  }
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+/* Hide scrollbar for scrollable navigation */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+  
+  /* Theme-aware link styling */
+  .text-theme-link {
+    color: var(--color-theme-link);
+  }
+  
+  .text-theme-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Dynamic button text color based on background luminance */
+  .btn-primary-text {
+    color: var(--color-theme-primary-text);
+  }
+  
+  /* Theme-aware background colors */
+  .bg-theme-sidebar {
+    background-color: var(--color-theme-sidebar);
+  }
+  
+  .bg-theme-header {
+    background-color: var(--color-theme-header);
+  }
+}

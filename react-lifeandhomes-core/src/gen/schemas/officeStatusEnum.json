@@ -1,0 +1,1 @@
+{"enum":["Active","Inactive"],"type":"string","description":"* `Active` - Active\n* `Inactive` - Inactive","x-readme-ref-name":"OfficeStatusEnum"}

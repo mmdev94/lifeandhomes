@@ -1,0 +1,6643 @@
+openapi: 3.0.3
+info:
+  title: Life and Homes API
+  version: 0.1.0
+  description: A RESTful API for Life and Homes
+paths:
+  /api/v1/admin/users/:
+    get:
+      operationId: usersAdminList
+      description: Admin viewset for managing users with filtering, searching, and
+        sorting capabilities.
+      parameters:
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date_joined
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: email
+        schema:
+          type: string
+      - in: query
+        name: first_name
+        schema:
+          type: string
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - in: query
+        name: is_staff
+        schema:
+          type: boolean
+      - in: query
+        name: is_superuser
+        schema:
+          type: boolean
+      - in: query
+        name: last_login
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: last_name
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: permission
+        schema:
+          type: integer
+      - in: query
+        name: role
+        schema:
+          type: integer
+      - in: query
+        name: role__name
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: username
+        schema:
+          type: string
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminUserList'
+          description: ''
+  /api/v1/admin/users/{uuid}/:
+    get:
+      operationId: usersAdminRetrieve
+      description: Admin viewset for managing users with filtering, searching, and
+        sorting capabilities.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+          description: ''
+    put:
+      operationId: usersAdminUpdate
+      description: Admin viewset for managing users with filtering, searching, and
+        sorting capabilities.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminUser'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+          description: ''
+    patch:
+      operationId: usersAdminPartialUpdate
+      description: Admin viewset for managing users with filtering, searching, and
+        sorting capabilities.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminUser'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: v1_auth_login_create
+      description: |-
+        Check the credentials and return the REST Token
+        if the credentials are valid and authenticated.
+        Calls Django Auth login method to register User ID
+        in Django session framework
+
+        Accept the following POST parameters: username, password
+        Return the REST Framework Token Object's key.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: v1_auth_logout_create
+      description: |-
+        Calls Django logout method and delete the Token object
+        assigned to the current User object.
+
+        Accepts/Returns nothing.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/password/change/:
+    post:
+      operationId: v1_auth_password_change_create
+      description: |-
+        Calls Django Auth SetPasswordForm save method.
+
+        Accepts the following POST parameters: new_password1, new_password2
+        Returns the success/fail message.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/password/reset/:
+    post:
+      operationId: v1_auth_password_reset_create
+      description: |-
+        Calls Django Auth PasswordResetForm save method.
+
+        Accepts the following POST parameters: email
+        Returns the success/fail message.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomPasswordReset'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomPasswordReset'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomPasswordReset'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/password/reset/confirm/:
+    post:
+      operationId: v1_auth_password_reset_confirm_create
+      description: |-
+        Password reset e-mail link is confirmed, therefore
+        this resets the user's password.
+
+        Accepts the following POST parameters: token, uid,
+            new_password1, new_password2
+        Returns the success/fail message.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordResetConfirm'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/registration/:
+    post:
+      operationId: v1_auth_registration_create
+      description: |-
+        Registers a new user.
+
+        Accepts the following POST parameters: username, email, password1, password2.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          description: No response body
+  /api/v1/auth/registration/resend-email/:
+    post:
+      operationId: v1_auth_registration_resend_email_create
+      description: |-
+        Resends another email to an unverified email.
+
+        Accepts the following POST parameter: email.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResendEmailVerification'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResendEmailVerification'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResendEmailVerification'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/registration/verify-email/:
+    post:
+      operationId: v1_auth_registration_verify_email_create
+      description: |-
+        Verifies the email associated with the provided key.
+
+        Accepts the following POST parameter: key.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyEmail'
+        required: true
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestAuthDetail'
+          description: ''
+  /api/v1/auth/user/:
+    get:
+      operationId: v1_auth_user_retrieve
+      description: |-
+        Reads and updates UserModel fields
+        Accepts GET, PUT, PATCH methods.
+
+        Default accepted fields: username, first_name, last_name
+        Default display fields: pk, username, email, first_name, last_name
+        Read-only fields: pk, email
+
+        Returns UserModel fields.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+    put:
+      operationId: v1_auth_user_update
+      description: |-
+        Reads and updates UserModel fields
+        Accepts GET, PUT, PATCH methods.
+
+        Default accepted fields: username, first_name, last_name
+        Default display fields: pk, username, email, first_name, last_name
+        Read-only fields: pk, email
+
+        Returns UserModel fields.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+    patch:
+      operationId: v1_auth_user_partial_update
+      description: |-
+        Reads and updates UserModel fields
+        Accepts GET, PUT, PATCH methods.
+
+        Default accepted fields: username, first_name, last_name
+        Default display fields: pk, username, email, first_name, last_name
+        Read-only fields: pk, email
+
+        Returns UserModel fields.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/v1/brokers/:
+    get:
+      operationId: brokersList
+      description: List brokers
+      tags:
+      - Brokers
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Broker'
+          description: ''
+  /api/v1/brokers/{uuid}/:
+    get:
+      operationId: brokersRetrieve
+      description: Retrieve a broker by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Brokers
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Broker'
+          description: ''
+    put:
+      operationId: brokersUpdate
+      description: Update a broker by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Brokers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Broker'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Broker'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Broker'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Broker'
+          description: ''
+    patch:
+      operationId: brokersPartialUpdate
+      description: Partially update a broker by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Brokers
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBroker'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBroker'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBroker'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Broker'
+          description: ''
+    delete:
+      operationId: brokersDestroy
+      description: Delete a broker by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Brokers
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/contacts/:
+    get:
+      operationId: contactsList
+      parameters:
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: email
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: phone
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - closed
+          - lost
+          - negotiating
+          - new
+          - qualified
+          - viewing
+        description: |-
+          Current status of the contact
+
+          * `new` - New
+          * `qualified` - Qualified
+          * `viewing` - Viewing
+          * `negotiating` - Negotiating
+          * `closed` - Closed
+          * `lost` - Lost
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - Contacts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedContactList'
+          description: ''
+    post:
+      operationId: contactsCreate
+      tags:
+      - Contacts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Contact'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Contact'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+          description: ''
+  /api/v1/contacts/{uuid}/:
+    get:
+      operationId: contactsRetrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+          description: ''
+    put:
+      operationId: contactsUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Contact'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Contact'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+          description: ''
+    patch:
+      operationId: contactsPartialUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedContact'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedContact'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedContact'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+          description: ''
+    delete:
+      operationId: contactsDestroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/contacts/{uuid}/change-history/:
+    get:
+      operationId: contactsChangeHistory
+      description: List change history for a specific contact.
+      parameters:
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: email
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: phone
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - closed
+          - lost
+          - negotiating
+          - new
+          - qualified
+          - viewing
+        description: |-
+          Current status of the contact
+
+          * `new` - New
+          * `qualified` - Qualified
+          * `viewing` - Viewing
+          * `negotiating` - Negotiating
+          * `closed` - Closed
+          * `lost` - Lost
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedContactChangeHistoryList'
+          description: ''
+  /api/v1/contacts/{uuid}/tasks/:
+    get:
+      operationId: contactsTasks
+      description: List all tasks for a specific contact.
+      parameters:
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: email
+        schema:
+          type: string
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: phone
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - closed
+          - lost
+          - negotiating
+          - new
+          - qualified
+          - viewing
+        description: |-
+          Current status of the contact
+
+          * `new` - New
+          * `qualified` - Qualified
+          * `viewing` - Viewing
+          * `negotiating` - Negotiating
+          * `closed` - Closed
+          * `lost` - Lost
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Contacts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaskList'
+          description: ''
+  /api/v1/listings/:
+    get:
+      operationId: listingsList
+      parameters:
+      - in: query
+        name: co_list_agent
+        schema:
+          type: integer
+      - in: query
+        name: co_list_office
+        schema:
+          type: integer
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: days_on_market
+        schema:
+          type: integer
+      - in: query
+        name: expiration_date
+        schema:
+          type: string
+          format: date
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: list_agent
+        schema:
+          type: integer
+      - in: query
+        name: list_date
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: list_office
+        schema:
+          type: integer
+      - in: query
+        name: list_price
+        schema:
+          type: number
+      - in: query
+        name: listing_id
+        schema:
+          type: string
+      - in: query
+        name: listing_property
+        schema:
+          type: integer
+      - in: query
+        name: mls_status
+        schema:
+          type: string
+          enum:
+          - Active
+          - Canceled
+          - Coming Soon
+          - Contingent
+          - Expired
+          - Pending
+          - Sold
+          - Withdrawn
+        description: |-
+          RESO MLSStatus
+
+          * `Active` - Active
+          * `Contingent` - Contingent
+          * `Pending` - Pending
+          * `Sold` - Sold
+          * `Withdrawn` - Withdrawn
+          * `Expired` - Expired
+          * `Canceled` - Canceled
+          * `Coming Soon` - Coming Soon
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - Listings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedListingList'
+          description: ''
+    post:
+      operationId: listingsCreate
+      tags:
+      - Listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Listing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Listing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Listing'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+          description: ''
+  /api/v1/listings/{uuid}/:
+    get:
+      operationId: listingsRetrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Listings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+          description: ''
+    put:
+      operationId: listingsUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Listing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Listing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Listing'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+          description: ''
+    patch:
+      operationId: listingsPartialUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Listings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedListing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedListing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedListing'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+          description: ''
+    delete:
+      operationId: listingsDestroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Listings
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listings/{uuid}/showings/:
+    get:
+      operationId: listingsShowings
+      description: List all showings for a specific listing.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Listings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+          description: ''
+  /api/v1/offices/:
+    get:
+      operationId: officesList
+      description: List offices
+      tags:
+      - Offices
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Office'
+          description: ''
+    post:
+      operationId: officesCreate
+      description: Create a new office
+      tags:
+      - Offices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Office'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Office'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Office'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Office'
+          description: ''
+  /api/v1/offices/{uuid}/:
+    get:
+      operationId: officesRetrieve
+      description: Retrieve an office by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Offices
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Office'
+          description: ''
+    put:
+      operationId: officesUpdate
+      description: Update an office by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Offices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Office'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Office'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Office'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Office'
+          description: ''
+    patch:
+      operationId: officesPartialUpdate
+      description: Partially update an office by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Offices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOffice'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOffice'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOffice'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Office'
+          description: ''
+    delete:
+      operationId: officesDestroy
+      description: Delete an office by UUID
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Offices
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/posts/:
+    get:
+      operationId: postsList
+      description: A viewset for viewing and editing Post instances.
+      tags:
+      - Posts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+          description: ''
+    post:
+      operationId: postsCreate
+      description: A viewset for viewing and editing Post instances.
+      tags:
+      - Posts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Post'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Post'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Post'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+          description: ''
+  /api/v1/posts/{uuid}/:
+    get:
+      operationId: postsRetrieve
+      description: A viewset for viewing and editing Post instances.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Posts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+          description: ''
+    put:
+      operationId: postsUpdate
+      description: A viewset for viewing and editing Post instances.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Posts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Post'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Post'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Post'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+          description: ''
+    patch:
+      operationId: postsPartialUpdate
+      description: A viewset for viewing and editing Post instances.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Posts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPost'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPost'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPost'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+          description: ''
+    delete:
+      operationId: postsDestroy
+      description: A viewset for viewing and editing Post instances.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Posts
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/:
+    get:
+      operationId: propertiesList
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      parameters:
+      - in: query
+        name: bathrooms_full
+        schema:
+          type: integer
+      - in: query
+        name: bathrooms_half
+        schema:
+          type: integer
+      - in: query
+        name: bathrooms_total
+        schema:
+          type: number
+      - in: query
+        name: bedrooms_total
+        schema:
+          type: integer
+      - in: query
+        name: city
+        schema:
+          type: string
+      - in: query
+        name: country
+        schema:
+          type: string
+      - in: query
+        name: county_or_parish
+        schema:
+          type: string
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: hoa_fee
+        schema:
+          type: number
+      - in: query
+        name: hoa_fee_frequency
+        schema:
+          type: string
+          nullable: true
+          enum:
+          - Annually
+          - Monthly
+          - Quarterly
+        description: |-
+          RESO HOAFeeFrequency - frequency of HOA fee
+
+          * `Monthly` - Monthly
+          * `Quarterly` - Quarterly
+          * `Annually` - Annually
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: lot_size_area
+        schema:
+          type: number
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: postal_code
+        schema:
+          type: string
+      - in: query
+        name: property_sub_type
+        schema:
+          type: string
+          enum:
+          - Agricultural
+          - CommercialLand
+          - Condominium
+          - CooperativeUnit
+          - Duplex
+          - Fourplex
+          - Industrial
+          - ManufacturedHome
+          - MixedUse
+          - MobileHome
+          - Office
+          - Recreational
+          - ResidentialLand
+          - Retail
+          - SingleFamilyResidence
+          - SpecialPurpose
+          - Townhouse
+          - Triplex
+          - Undeveloped
+          - Warehouse
+        description: |-
+          RESO PropertySubType
+
+          * `SingleFamilyResidence` - Single Family Residence
+          * `Condominium` - Condominium
+          * `Townhouse` - Townhouse
+          * `Duplex` - Duplex
+          * `Triplex` - Triplex
+          * `Fourplex` - Fourplex
+          * `ManufacturedHome` - Manufactured Home
+          * `MobileHome` - Mobile Home
+          * `CooperativeUnit` - Cooperative Unit
+          * `Office` - Office
+          * `Retail` - Retail
+          * `Warehouse` - Warehouse
+          * `Industrial` - Industrial
+          * `MixedUse` - Mixed Use
+          * `SpecialPurpose` - Special Purpose
+          * `Agricultural` - Agricultural
+          * `ResidentialLand` - Residential Land
+          * `CommercialLand` - Commercial Land
+          * `Recreational` - Recreational
+          * `Undeveloped` - Undeveloped
+      - in: query
+        name: property_type
+        schema:
+          type: string
+          enum:
+          - CommercialLease
+          - CommercialSale
+          - FarmRanch
+          - Land
+          - ManufacturedHome
+          - MultiFamily
+          - Rental
+          - Residential
+        description: |-
+          RESO PropertyType
+
+          * `Residential` - Residential
+          * `MultiFamily` - Multi-Family
+          * `CommercialSale` - Commercial Sale
+          * `CommercialLease` - Commercial Lease
+          * `Land` - Land
+          * `Rental` - Rental
+          * `ManufacturedHome` - Manufactured Home
+          * `FarmRanch` - Farm Ranch
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: state_or_province
+        schema:
+          type: string
+      - in: query
+        name: unparsed_address
+        schema:
+          type: string
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: year_built
+        schema:
+          type: integer
+      - in: query
+        name: zoning_designation
+        schema:
+          type: string
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPropertyList'
+          description: ''
+    post:
+      operationId: propertiesCreate
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyCreateUpdate'
+          description: ''
+  /api/v1/properties/{uuid}/:
+    get:
+      operationId: propertiesRetrieve
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    put:
+      operationId: propertiesUpdate
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PropertyCreateUpdate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyCreateUpdate'
+          description: ''
+    patch:
+      operationId: propertiesPartialUpdate
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPropertyCreateUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPropertyCreateUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPropertyCreateUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PropertyCreateUpdate'
+          description: ''
+    delete:
+      operationId: propertiesDestroy
+      description: |-
+        A viewset for viewing and editing Property instances.
+        Follows RESO standards and your established patterns.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{uuid}/commercial_details/:
+    get:
+      operationId: propertiesCommercialDetails_2
+      description: Manage commercial details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    post:
+      operationId: propertiesCommercialDetails_4
+      description: Manage commercial details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    put:
+      operationId: propertiesCommercialDetails_5
+      description: Manage commercial details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    patch:
+      operationId: propertiesCommercialDetails_3
+      description: Manage commercial details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    delete:
+      operationId: propertiesCommercialDetails
+      description: Manage commercial details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{uuid}/land_details/:
+    get:
+      operationId: propertiesLandDetails_2
+      description: Manage land details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    post:
+      operationId: propertiesLandDetails_4
+      description: Manage land details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    put:
+      operationId: propertiesLandDetails_5
+      description: Manage land details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    patch:
+      operationId: propertiesLandDetails_3
+      description: Manage land details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    delete:
+      operationId: propertiesLandDetails
+      description: Manage land details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{uuid}/multi_family_details/:
+    get:
+      operationId: propertiesMultiFamilyDetails_2
+      description: Manage multi-family details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    post:
+      operationId: propertiesMultiFamilyDetails_4
+      description: Manage multi-family details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    put:
+      operationId: propertiesMultiFamilyDetails_5
+      description: Manage multi-family details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    patch:
+      operationId: propertiesMultiFamilyDetails_3
+      description: Manage multi-family details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    delete:
+      operationId: propertiesMultiFamilyDetails
+      description: Manage multi-family details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{uuid}/residential_details/:
+    get:
+      operationId: propertiesResidentialDetails_2
+      description: Manage residential details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    post:
+      operationId: propertiesResidentialDetails_4
+      description: Manage residential details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    put:
+      operationId: propertiesResidentialDetails_5
+      description: Manage residential details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Property'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Property'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Property'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    patch:
+      operationId: propertiesResidentialDetails_3
+      description: Manage residential details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProperty'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+    delete:
+      operationId: propertiesResidentialDetails
+      description: Manage residential details for a property
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/properties/{uuid}/showings/:
+    get:
+      operationId: propertiesListShowings
+      description: List all showings for a specific property.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+  /api/v1/properties/listing/{listing_id}/:
+    get:
+      operationId: propertiesByListingId
+      description: Retrieve a property by listing_id
+      parameters:
+      - in: path
+        name: listing_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - Properties
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Property'
+          description: ''
+  /api/v1/showings/:
+    get:
+      operationId: showingsList
+      parameters:
+      - in: query
+        name: agent
+        schema:
+          type: integer
+      - in: query
+        name: client_name
+        schema:
+          type: string
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: duration
+        schema:
+          type: string
+          format: duration
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: listing
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: showing_property
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - Canceled
+          - Completed
+          - Confirmed
+          - No Show
+          - Scheduled
+        description: |-
+          Current status of the showing
+
+          * `Scheduled` - Scheduled
+          * `Confirmed` - Confirmed
+          * `Completed` - Completed
+          * `Canceled` - Canceled
+          * `No Show` - No Show
+      - in: query
+        name: type
+        schema:
+          type: string
+          enum:
+          - Broker Preview
+          - In Person
+          - Open House
+          - Virtual
+        description: |-
+          Type of showing (In Person, Virtual, Open House, Broker Preview)
+
+          * `In Person` - In Person
+          * `Virtual` - Virtual
+          * `Open House` - Open House
+          * `Broker Preview` - Broker Preview
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - Showings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedShowingList'
+          description: ''
+    post:
+      operationId: showingsCreate
+      tags:
+      - Showings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Showing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Showing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Showing'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Showing'
+          description: ''
+  /api/v1/showings/{uuid}/:
+    get:
+      operationId: showingsRetrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Showings
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Showing'
+          description: ''
+    put:
+      operationId: showingsUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Showings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Showing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Showing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Showing'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Showing'
+          description: ''
+    patch:
+      operationId: showingsPartialUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Showings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedShowing'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedShowing'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedShowing'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Showing'
+          description: ''
+    delete:
+      operationId: showingsDestroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Showings
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/tasks/:
+    get:
+      operationId: tasksList
+      parameters:
+      - in: query
+        name: agent
+        schema:
+          type: integer
+      - in: query
+        name: completed_by
+        schema:
+          type: integer
+      - in: query
+        name: contact
+        schema:
+          type: integer
+      - in: query
+        name: created_at
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: due_date
+        schema:
+          type: string
+          format: date-time
+      - name: limit
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: The initial index from which to return the results.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - in: query
+        name: priority
+        schema:
+          type: string
+          nullable: true
+          enum:
+          - high
+          - low
+          - medium
+        description: |-
+          Priority level of the task
+
+          * `low` - Low
+          * `medium` - Medium
+          * `high` - High
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - backlog
+          - cancelled
+          - completed
+          - pending
+        description: |-
+          Current status of the task
+
+          * `backlog` - Backlog
+          * `pending` - Pending
+          * `completed` - Completed
+          * `cancelled` - Cancelled
+      - in: query
+        name: task_type
+        schema:
+          type: string
+          nullable: true
+          enum:
+          - call
+          - email
+          - follow_up
+          - meeting
+          - other
+          - showing
+        description: |-
+          Type of task
+
+          * `call` - Call
+          * `email` - Email
+          * `meeting` - Meeting
+          * `showing` - Showing
+          * `follow_up` - Follow Up
+          * `other` - Other
+      - in: query
+        name: updated_at
+        schema:
+          type: string
+          format: date-time
+      tags:
+      - Tasks
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaskList'
+          description: ''
+    post:
+      operationId: tasksCreate
+      tags:
+      - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Task'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Task'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+  /api/v1/tasks/{uuid}/:
+    get:
+      operationId: tasksRetrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Tasks
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+    put:
+      operationId: tasksUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Task'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Task'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+    patch:
+      operationId: tasksPartialUpdate
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTask'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+    delete:
+      operationId: tasksDestroy
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Tasks
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/tasks/{uuid}/mark-completed/:
+    post:
+      operationId: tasksMarkCompleted
+      description: Mark a task as completed.
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Tasks
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Task'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Task'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Task'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          description: ''
+  /api/v1/users/:
+    get:
+      operationId: usersList
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/v1/users/{uuid}/:
+    get:
+      operationId: usersRetrieve
+      parameters:
+      - in: path
+        name: uuid
+        schema:
+          type: string
+        required: true
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/v1/users/me/:
+    get:
+      operationId: currentUserRetrieve
+      description: Retrieve the currently authenticated user.
+      tags:
+      - Users
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUser'
+          description: ''
+components:
+  schemas:
+    AdminUser:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        is_active:
+          type: boolean
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        is_staff:
+          type: boolean
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+        role:
+          type: integer
+          nullable: true
+        permission:
+          type: integer
+          nullable: true
+      required:
+      - uuid
+    BlankEnum:
+      enum:
+      - ''
+    Broker:
+      type: object
+      description: Serializer for the Broker model
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        member_mls_id:
+          type: string
+          description: RESO MemberMlsId - local MLS identifier
+          maxLength: 50
+        member_status:
+          allOf:
+          - $ref: '#/components/schemas/MemberStatusEnum'
+          description: |-
+            RESO MemberStatus
+
+            * `Active` - Active
+            * `Inactive` - Inactive
+            * `Suspended` - Suspended
+            * `Terminated` - Terminated
+        member_first_name:
+          type: string
+          description: RESO MemberFirstName
+          maxLength: 100
+        member_last_name:
+          type: string
+          description: RESO MemberLastName
+          maxLength: 100
+        member_email:
+          type: string
+          format: email
+          description: RESO MemberEmail
+          maxLength: 254
+        member_license_number:
+          type: string
+          description: RESO MemberLicenseNumber
+          maxLength: 50
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - member_email
+      - member_first_name
+      - member_last_name
+      - member_mls_id
+      - updated_at
+      - uuid
+    ChangeTypeEnum:
+      enum:
+      - status_updated
+      - email_updated
+      - phone_updated
+      type: string
+      description: |-
+        * `status_updated` - Status Updated
+        * `email_updated` - Email Updated
+        * `phone_updated` - Phone Updated
+    ClassOfSpaceEnum:
+      enum:
+      - A
+      - B
+      - C
+      type: string
+      description: |-
+        * `A` - Class A
+        * `B` - Class B
+        * `C` - Class C
+    CommercialDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        business_type:
+          type: string
+          maxLength: 100
+        building_size_sqft:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        office_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        warehouse_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        parking_spaces_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        number_of_floors:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Number of floors
+        parking_ratio:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+          description: Parking spaces per 1000 sq ft
+        occupancy_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+          description: Current occupancy rate percentage
+        number_of_tenants:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Number of current tenants
+        average_rent_per_sqft:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: Average rent per square foot
+        class_of_space:
+          description: |-
+            Class of office space (A, B, C)
+
+            * `A` - Class A
+            * `B` - Class B
+            * `C` - Class C
+          oneOf:
+          - $ref: '#/components/schemas/ClassOfSpaceEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        loading_dock:
+          type: boolean
+          description: Loading dock availability
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - updated_at
+      - uuid
+    Contact:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          description: Full name of the contact
+          maxLength: 255
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ContactStatusEnum'
+          description: |-
+            Current status of the contact
+
+            * `new` - New
+            * `qualified` - Qualified
+            * `viewing` - Viewing
+            * `negotiating` - Negotiating
+            * `closed` - Closed
+            * `lost` - Lost
+        email:
+          type: string
+          format: email
+          nullable: true
+          description: Email address of the contact
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          description: Phone number of the contact
+          maxLength: 20
+        source_of_contact:
+          type: string
+          nullable: true
+          description: How the contact was acquired (website, referral, etc.)
+          maxLength: 255
+        referred_by:
+          type: string
+          nullable: true
+          description: Who referred this contact
+          maxLength: 255
+        property_preferences:
+          type: string
+          nullable: true
+          description: Detailed property preferences and requirements
+        budget_range:
+          type: string
+          nullable: true
+          description: Budget range or price preference
+          maxLength: 255
+        timeline:
+          type: string
+          nullable: true
+          description: Timeline for property purchase or rental
+          maxLength: 255
+      required:
+      - created_at
+      - name
+      - updated_at
+      - uuid
+    ContactChangeHistory:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        old_value:
+          type: string
+          nullable: true
+          maxLength: 20
+        new_value:
+          type: string
+          maxLength: 20
+        change_type:
+          $ref: '#/components/schemas/ChangeTypeEnum'
+        change_type_label:
+          type: string
+          readOnly: true
+        changed_by:
+          type: integer
+          nullable: true
+          description: User who changed the status
+        changed_by_name:
+          type: string
+          readOnly: true
+      required:
+      - change_type
+      - change_type_label
+      - changed_by_name
+      - created_at
+      - new_value
+      - uuid
+    ContactStatusEnum:
+      enum:
+      - new
+      - qualified
+      - viewing
+      - negotiating
+      - closed
+      - lost
+      type: string
+      description: |-
+        * `new` - New
+        * `qualified` - Qualified
+        * `viewing` - Viewing
+        * `negotiating` - Negotiating
+        * `closed` - Closed
+        * `lost` - Lost
+    CurrentUser:
+      type: object
+      description: Serializer for the currently authenticated user.
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+          title: Email address
+        role:
+          type: string
+          nullable: true
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+        permissions:
+          type: object
+          description: |-
+            A dictionary representing the permissions payload associated with a user.
+            This payload is sent via serializers to the frontend to determine what actions a user can perform.
+          properties:
+            can_create_listings:
+              type: boolean
+            can_view_listings:
+              type: boolean
+            can_edit_own_listings:
+              type: boolean
+            can_delete_own_listings:
+              type: boolean
+            can_create_properties:
+              type: boolean
+            can_edit_properties:
+              type: boolean
+            can_delete_properties:
+              type: boolean
+            can_create_offices:
+              type: boolean
+            can_view_offices:
+              type: boolean
+            can_edit_own_offices:
+              type: boolean
+            can_delete_own_offices:
+              type: boolean
+            can_view_brokers:
+              type: boolean
+          readOnly: true
+        customer_portal_url:
+          type: string
+          readOnly: true
+      required:
+      - customer_portal_url
+      - email
+      - is_active
+      - is_staff
+      - permissions
+      - role
+      - uuid
+    CustomPasswordReset:
+      type: object
+      description: Serializer for requesting a password reset e-mail.
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    CustomUser:
+      type: object
+      description: Serializer for the CustomUser model.
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+      required:
+      - is_active
+      - is_staff
+      - uuid
+    FoundationTypeEnum:
+      enum:
+      - slab
+      - crawl_space
+      - basement
+      - pier_beam
+      type: string
+      description: |-
+        * `slab` - Slab
+        * `crawl_space` - Crawl Space
+        * `basement` - Basement
+        * `pier_beam` - Pier Beam
+    HoaFeeFrequencyEnum:
+      enum:
+      - Monthly
+      - Quarterly
+      - Annually
+      type: string
+      description: |-
+        * `Monthly` - Monthly
+        * `Quarterly` - Quarterly
+        * `Annually` - Annually
+    LandDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        land_use:
+          type: string
+          description: Current land use designation
+          maxLength: 100
+        topography:
+          type: string
+          maxLength: 100
+        soil_type:
+          type: string
+          maxLength: 100
+        fencing:
+          type: string
+          maxLength: 100
+        road_surface_type:
+          type: string
+          maxLength: 100
+        road_frontage_type:
+          type: string
+          maxLength: 100
+        utilities_available:
+          description: |-
+            Available utilities (all, electric_only, electric_water, none)
+
+            * `all` - All
+            * `electric_only` - Electric Only
+            * `electric_water` - Electric & Water
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/UtilitiesAvailableEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        water_rights:
+          type: boolean
+          description: Water rights included
+        mineral_rights:
+          type: boolean
+          description: Mineral rights included
+        lot_size_acres:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: Lot size in acres
+        zoning:
+          type: string
+          description: Zoning designation
+          maxLength: 100
+        road_frontage:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+          description: Road frontage in feet
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - updated_at
+      - uuid
+    LaundryTypeEnum:
+      enum:
+      - in_unit
+      - common_area
+      - hookups_only
+      - none
+      type: string
+      description: |-
+        * `in_unit` - In Unit
+        * `common_area` - Common Area
+        * `hookups_only` - Hookups Only
+        * `none` - None
+    Listing:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        listing_id:
+          type: string
+          description: RESO ListingId - MLS Number for human use
+          maxLength: 50
+        list_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          description: RESO ListPrice
+        list_price_low:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO ListPriceLow - for price ranges
+        original_list_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO OriginalListPrice
+        mls_status:
+          allOf:
+          - $ref: '#/components/schemas/MlsStatusEnum'
+          description: |-
+            RESO MLSStatus
+
+            * `Active` - Active
+            * `Contingent` - Contingent
+            * `Pending` - Pending
+            * `Sold` - Sold
+            * `Withdrawn` - Withdrawn
+            * `Expired` - Expired
+            * `Canceled` - Canceled
+            * `Coming Soon` - Coming Soon
+        status_change_timestamp:
+          type: string
+          format: date-time
+          nullable: true
+          description: RESO StatusChangeTimestamp
+        days_on_market:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO DaysOnMarket
+        list_agent:
+          type: integer
+          nullable: true
+          description: RESO ListAgent - FK to User
+        co_list_agent:
+          type: integer
+          nullable: true
+          description: RESO CoListAgent
+        list_office:
+          type: integer
+          nullable: true
+          description: RESO ListOffice - FK to Office
+        co_list_office:
+          type: integer
+          nullable: true
+          description: RESO CoListOffice
+        public_remarks:
+          type: string
+          description: RESO PublicRemarks
+        private_remarks:
+          type: string
+          description: RESO PrivateRemarks
+        list_date:
+          type: string
+          format: date
+          description: RESO ListDate
+        expiration_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO ExpirationDate
+        contract_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO ContractDate
+        close_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO CloseDate
+        cancellation_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO CancellationDate
+        on_market_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO OnMarketDate
+        off_market_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO OffMarketDate
+        virtual_tour_uri:
+          type: string
+          format: uri
+          maxLength: 200
+        property_website_uri:
+          type: string
+          format: uri
+          maxLength: 200
+        compensation_type:
+          type: string
+          description: How the buyer agent is compensated
+          maxLength: 50
+        compensation_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: Buyer agent compensation
+        showing_instructions:
+          type: string
+          description: Instructions for showing the property
+        showing_contact_name:
+          type: string
+          description: Name of the person to contact for showings
+          maxLength: 100
+        showing_contact_phone:
+          type: string
+          description: Phone number for showing contact
+          maxLength: 20
+        syndicate_to_public:
+          type: boolean
+          description: Whether to syndicate this listing to public sites
+        syndicate_to_broker:
+          type: boolean
+          description: Whether to syndicate this listing to broker sites
+        allow_automated_valuation:
+          type: boolean
+          description: Whether to allow automated valuation of this property
+        allow_third_party_comments:
+          type: boolean
+          description: Whether to allow third-party comments on this listing
+        listing_agreement_type:
+          description: |-
+            Type of listing agreement (Exclusive Right to Sell, Exclusive Agency, Open Listing, etc.)
+
+            * `Exclusive Right to Sell` - Exclusive Right to Sell
+            * `Exclusive Agency` - Exclusive Agency
+            * `Open Listing` - Open Listing
+            * `Net Listing` - Net Listing
+            * `Other` - Other
+          oneOf:
+          - $ref: '#/components/schemas/ListingAgreementTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        listing_property:
+          type: integer
+          description: RESO ListingProperty - FK to Property
+      required:
+      - created_at
+      - list_date
+      - list_price
+      - listing_id
+      - listing_property
+      - updated_at
+      - uuid
+    ListingAgreementTypeEnum:
+      enum:
+      - Exclusive Right to Sell
+      - Exclusive Agency
+      - Open Listing
+      - Net Listing
+      - Other
+      type: string
+      description: |-
+        * `Exclusive Right to Sell` - Exclusive Right to Sell
+        * `Exclusive Agency` - Exclusive Agency
+        * `Open Listing` - Open Listing
+        * `Net Listing` - Net Listing
+        * `Other` - Other
+    Login:
+      type: object
+      properties:
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required:
+      - password
+    MemberStatusEnum:
+      enum:
+      - Active
+      - Inactive
+      - Suspended
+      - Terminated
+      type: string
+      description: |-
+        * `Active` - Active
+        * `Inactive` - Inactive
+        * `Suspended` - Suspended
+        * `Terminated` - Terminated
+    MlsStatusEnum:
+      enum:
+      - Active
+      - Contingent
+      - Pending
+      - Sold
+      - Withdrawn
+      - Expired
+      - Canceled
+      - Coming Soon
+      type: string
+      description: |-
+        * `Active` - Active
+        * `Contingent` - Contingent
+        * `Pending` - Pending
+        * `Sold` - Sold
+        * `Withdrawn` - Withdrawn
+        * `Expired` - Expired
+        * `Canceled` - Canceled
+        * `Coming Soon` - Coming Soon
+    MultiFamilyDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        total_units:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Total number of units
+        studio_units:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Number of studio units
+        one_bedroom_units:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Number of 1 bedroom units
+        two_bedroom_units:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Number of 2 bedroom units
+        three_bedroom_units:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Number of 3+ bedroom units
+        total_building_area:
+          type: number
+          format: double
+          nullable: true
+          description: Total building area in square feet
+        number_buildings:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: Number of buildings
+        laundry_type:
+          description: |-
+            Type of laundry (in_unit, common_area, hookups_only, none)
+
+            * `in_unit` - In Unit
+            * `common_area` - Common Area
+            * `hookups_only` - Hookups Only
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/LaundryTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        annual_gross_income:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: Annual gross income
+        annual_operating_expenses:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: Annual operating expenses
+        cap_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+          description: Capitalization rate (as percentage)
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - updated_at
+      - uuid
+    NullEnum:
+      enum:
+      - null
+    Office:
+      type: object
+      description: Serializer for the Office model
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        office_mls_id:
+          type: string
+          description: RESO OfficeMlsId - local MLS identifier
+          maxLength: 50
+        office_name:
+          type: string
+          description: RESO OfficeName - legal name of brokerage
+          maxLength: 255
+        office_status:
+          allOf:
+          - $ref: '#/components/schemas/OfficeStatusEnum'
+          description: |-
+            RESO OfficeStatus
+
+            * `Active` - Active
+            * `Inactive` - Inactive
+        office_phone:
+          type: string
+          description: RESO OfficePhone
+          maxLength: 20
+        office_phone_ext:
+          type: string
+          description: RESO OfficePhoneExt
+          maxLength: 10
+        office_fax:
+          type: string
+          description: RESO OfficeFax
+          maxLength: 20
+        office_email:
+          type: string
+          format: email
+          description: RESO OfficeEmail
+          maxLength: 254
+        office_address1:
+          type: string
+          description: RESO OfficeAddress1
+          maxLength: 255
+        office_address2:
+          type: string
+          description: RESO OfficeAddress2
+          maxLength: 255
+        office_city:
+          type: string
+          description: RESO OfficeCity
+          maxLength: 100
+        office_state_or_province:
+          type: string
+          description: RESO OfficeStateOrProvince
+          maxLength: 50
+        office_postal_code:
+          type: string
+          description: RESO OfficePostalCode
+          maxLength: 20
+        office_postal_code_plus4:
+          type: string
+          description: RESO OfficePostalCodePlus4
+          maxLength: 10
+        office_county_or_parish:
+          type: string
+          description: RESO OfficeCountyOrParish
+          maxLength: 100
+        office_country:
+          type: string
+          description: RESO OfficeCountry
+          maxLength: 2
+        office_type:
+          description: |-
+            Type of office
+
+            * `Main Office` - Main Office
+            * `Branch Office` - Branch Office
+            * `Franchise` - Franchise
+            * `Independent` - Independent
+          oneOf:
+          - $ref: '#/components/schemas/OfficeTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        franchise_name:
+          type: string
+          description: Franchise brand name (e.g., Keller Williams, RE/MAX)
+          maxLength: 255
+        office_website:
+          type: string
+          format: uri
+          description: Office website URL
+          maxLength: 200
+        social_media_facebook:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_twitter:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_instagram:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_linkedin:
+          type: string
+          format: uri
+          maxLength: 200
+        license_number:
+          type: string
+          description: Office/Brokerage license number
+          maxLength: 50
+        license_state:
+          type: string
+          description: State where office is licensed
+          maxLength: 2
+        formatted_address:
+          type: string
+          readOnly: true
+        is_franchise:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - formatted_address
+      - is_franchise
+      - office_mls_id
+      - office_name
+      - updated_at
+      - uuid
+    OfficeStatusEnum:
+      enum:
+      - Active
+      - Inactive
+      type: string
+      description: |-
+        * `Active` - Active
+        * `Inactive` - Inactive
+    OfficeTypeEnum:
+      enum:
+      - Main Office
+      - Branch Office
+      - Franchise
+      - Independent
+      type: string
+      description: |-
+        * `Main Office` - Main Office
+        * `Branch Office` - Branch Office
+        * `Franchise` - Franchise
+        * `Independent` - Independent
+    PaginatedAdminUserList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUser'
+    PaginatedContactChangeHistoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactChangeHistory'
+    PaginatedContactList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Contact'
+    PaginatedListingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+    PaginatedPropertyList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Property'
+    PaginatedShowingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Showing'
+    PaginatedTaskList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+    ParkingTypeEnum:
+      enum:
+      - assigned
+      - garage
+      - covered
+      - open
+      - none
+      type: string
+      description: |-
+        * `assigned` - Assigned
+        * `garage` - Garage
+        * `covered` - Covered
+        * `open` - Open
+        * `none` - None
+    PasswordChange:
+      type: object
+      properties:
+        old_password:
+          type: string
+          maxLength: 128
+        new_password1:
+          type: string
+          maxLength: 128
+        new_password2:
+          type: string
+          maxLength: 128
+      required:
+      - new_password1
+      - new_password2
+      - old_password
+    PasswordResetConfirm:
+      type: object
+      description: Serializer for confirming a password reset attempt.
+      properties:
+        new_password1:
+          type: string
+          maxLength: 128
+        new_password2:
+          type: string
+          maxLength: 128
+        uid:
+          type: string
+        token:
+          type: string
+      required:
+      - new_password1
+      - new_password2
+      - token
+      - uid
+    PatchedAdminUser:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        is_active:
+          type: boolean
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        is_staff:
+          type: boolean
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+        role:
+          type: integer
+          nullable: true
+        permission:
+          type: integer
+          nullable: true
+    PatchedBroker:
+      type: object
+      description: Serializer for the Broker model
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        member_mls_id:
+          type: string
+          description: RESO MemberMlsId - local MLS identifier
+          maxLength: 50
+        member_status:
+          allOf:
+          - $ref: '#/components/schemas/MemberStatusEnum'
+          description: |-
+            RESO MemberStatus
+
+            * `Active` - Active
+            * `Inactive` - Inactive
+            * `Suspended` - Suspended
+            * `Terminated` - Terminated
+        member_first_name:
+          type: string
+          description: RESO MemberFirstName
+          maxLength: 100
+        member_last_name:
+          type: string
+          description: RESO MemberLastName
+          maxLength: 100
+        member_email:
+          type: string
+          format: email
+          description: RESO MemberEmail
+          maxLength: 254
+        member_license_number:
+          type: string
+          description: RESO MemberLicenseNumber
+          maxLength: 50
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedContact:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        name:
+          type: string
+          description: Full name of the contact
+          maxLength: 255
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ContactStatusEnum'
+          description: |-
+            Current status of the contact
+
+            * `new` - New
+            * `qualified` - Qualified
+            * `viewing` - Viewing
+            * `negotiating` - Negotiating
+            * `closed` - Closed
+            * `lost` - Lost
+        email:
+          type: string
+          format: email
+          nullable: true
+          description: Email address of the contact
+          maxLength: 254
+        phone:
+          type: string
+          nullable: true
+          description: Phone number of the contact
+          maxLength: 20
+        source_of_contact:
+          type: string
+          nullable: true
+          description: How the contact was acquired (website, referral, etc.)
+          maxLength: 255
+        referred_by:
+          type: string
+          nullable: true
+          description: Who referred this contact
+          maxLength: 255
+        property_preferences:
+          type: string
+          nullable: true
+          description: Detailed property preferences and requirements
+        budget_range:
+          type: string
+          nullable: true
+          description: Budget range or price preference
+          maxLength: 255
+        timeline:
+          type: string
+          nullable: true
+          description: Timeline for property purchase or rental
+          maxLength: 255
+    PatchedCustomUser:
+      type: object
+      description: Serializer for the CustomUser model.
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          title: Email address
+          maxLength: 254
+        is_active:
+          type: boolean
+          readOnly: true
+          title: Active
+          description: Designates whether this user should be treated as active. Unselect
+            this instead of deleting accounts.
+        is_staff:
+          type: boolean
+          readOnly: true
+          title: Staff status
+          description: Designates whether the user can log into this admin site.
+    PatchedListing:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        listing_id:
+          type: string
+          description: RESO ListingId - MLS Number for human use
+          maxLength: 50
+        list_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          description: RESO ListPrice
+        list_price_low:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO ListPriceLow - for price ranges
+        original_list_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO OriginalListPrice
+        mls_status:
+          allOf:
+          - $ref: '#/components/schemas/MlsStatusEnum'
+          description: |-
+            RESO MLSStatus
+
+            * `Active` - Active
+            * `Contingent` - Contingent
+            * `Pending` - Pending
+            * `Sold` - Sold
+            * `Withdrawn` - Withdrawn
+            * `Expired` - Expired
+            * `Canceled` - Canceled
+            * `Coming Soon` - Coming Soon
+        status_change_timestamp:
+          type: string
+          format: date-time
+          nullable: true
+          description: RESO StatusChangeTimestamp
+        days_on_market:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO DaysOnMarket
+        list_agent:
+          type: integer
+          nullable: true
+          description: RESO ListAgent - FK to User
+        co_list_agent:
+          type: integer
+          nullable: true
+          description: RESO CoListAgent
+        list_office:
+          type: integer
+          nullable: true
+          description: RESO ListOffice - FK to Office
+        co_list_office:
+          type: integer
+          nullable: true
+          description: RESO CoListOffice
+        public_remarks:
+          type: string
+          description: RESO PublicRemarks
+        private_remarks:
+          type: string
+          description: RESO PrivateRemarks
+        list_date:
+          type: string
+          format: date
+          description: RESO ListDate
+        expiration_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO ExpirationDate
+        contract_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO ContractDate
+        close_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO CloseDate
+        cancellation_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO CancellationDate
+        on_market_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO OnMarketDate
+        off_market_date:
+          type: string
+          format: date
+          nullable: true
+          description: RESO OffMarketDate
+        virtual_tour_uri:
+          type: string
+          format: uri
+          maxLength: 200
+        property_website_uri:
+          type: string
+          format: uri
+          maxLength: 200
+        compensation_type:
+          type: string
+          description: How the buyer agent is compensated
+          maxLength: 50
+        compensation_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,13}(?:\.\d{0,2})?$
+          nullable: true
+          description: Buyer agent compensation
+        showing_instructions:
+          type: string
+          description: Instructions for showing the property
+        showing_contact_name:
+          type: string
+          description: Name of the person to contact for showings
+          maxLength: 100
+        showing_contact_phone:
+          type: string
+          description: Phone number for showing contact
+          maxLength: 20
+        syndicate_to_public:
+          type: boolean
+          description: Whether to syndicate this listing to public sites
+        syndicate_to_broker:
+          type: boolean
+          description: Whether to syndicate this listing to broker sites
+        allow_automated_valuation:
+          type: boolean
+          description: Whether to allow automated valuation of this property
+        allow_third_party_comments:
+          type: boolean
+          description: Whether to allow third-party comments on this listing
+        listing_agreement_type:
+          description: |-
+            Type of listing agreement (Exclusive Right to Sell, Exclusive Agency, Open Listing, etc.)
+
+            * `Exclusive Right to Sell` - Exclusive Right to Sell
+            * `Exclusive Agency` - Exclusive Agency
+            * `Open Listing` - Open Listing
+            * `Net Listing` - Net Listing
+            * `Other` - Other
+          oneOf:
+          - $ref: '#/components/schemas/ListingAgreementTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        listing_property:
+          type: integer
+          description: RESO ListingProperty - FK to Property
+    PatchedOffice:
+      type: object
+      description: Serializer for the Office model
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        office_mls_id:
+          type: string
+          description: RESO OfficeMlsId - local MLS identifier
+          maxLength: 50
+        office_name:
+          type: string
+          description: RESO OfficeName - legal name of brokerage
+          maxLength: 255
+        office_status:
+          allOf:
+          - $ref: '#/components/schemas/OfficeStatusEnum'
+          description: |-
+            RESO OfficeStatus
+
+            * `Active` - Active
+            * `Inactive` - Inactive
+        office_phone:
+          type: string
+          description: RESO OfficePhone
+          maxLength: 20
+        office_phone_ext:
+          type: string
+          description: RESO OfficePhoneExt
+          maxLength: 10
+        office_fax:
+          type: string
+          description: RESO OfficeFax
+          maxLength: 20
+        office_email:
+          type: string
+          format: email
+          description: RESO OfficeEmail
+          maxLength: 254
+        office_address1:
+          type: string
+          description: RESO OfficeAddress1
+          maxLength: 255
+        office_address2:
+          type: string
+          description: RESO OfficeAddress2
+          maxLength: 255
+        office_city:
+          type: string
+          description: RESO OfficeCity
+          maxLength: 100
+        office_state_or_province:
+          type: string
+          description: RESO OfficeStateOrProvince
+          maxLength: 50
+        office_postal_code:
+          type: string
+          description: RESO OfficePostalCode
+          maxLength: 20
+        office_postal_code_plus4:
+          type: string
+          description: RESO OfficePostalCodePlus4
+          maxLength: 10
+        office_county_or_parish:
+          type: string
+          description: RESO OfficeCountyOrParish
+          maxLength: 100
+        office_country:
+          type: string
+          description: RESO OfficeCountry
+          maxLength: 2
+        office_type:
+          description: |-
+            Type of office
+
+            * `Main Office` - Main Office
+            * `Branch Office` - Branch Office
+            * `Franchise` - Franchise
+            * `Independent` - Independent
+          oneOf:
+          - $ref: '#/components/schemas/OfficeTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        franchise_name:
+          type: string
+          description: Franchise brand name (e.g., Keller Williams, RE/MAX)
+          maxLength: 255
+        office_website:
+          type: string
+          format: uri
+          description: Office website URL
+          maxLength: 200
+        social_media_facebook:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_twitter:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_instagram:
+          type: string
+          format: uri
+          maxLength: 200
+        social_media_linkedin:
+          type: string
+          format: uri
+          maxLength: 200
+        license_number:
+          type: string
+          description: Office/Brokerage license number
+          maxLength: 50
+        license_state:
+          type: string
+          description: State where office is licensed
+          maxLength: 2
+        formatted_address:
+          type: string
+          readOnly: true
+        is_franchise:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPost:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        content:
+          type: string
+        user:
+          type: integer
+          readOnly: true
+    PatchedProperty:
+      type: object
+      description: Serializer for the Property model with RESO compliance.
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        property_type:
+          allOf:
+          - $ref: '#/components/schemas/PropertyTypeEnum'
+          description: |-
+            RESO PropertyType
+
+            * `Residential` - Residential
+            * `MultiFamily` - Multi-Family
+            * `CommercialSale` - Commercial Sale
+            * `CommercialLease` - Commercial Lease
+            * `Land` - Land
+            * `Rental` - Rental
+            * `ManufacturedHome` - Manufactured Home
+            * `FarmRanch` - Farm Ranch
+        property_sub_type:
+          description: |-
+            RESO PropertySubType
+
+            * `SingleFamilyResidence` - Single Family Residence
+            * `Condominium` - Condominium
+            * `Townhouse` - Townhouse
+            * `Duplex` - Duplex
+            * `Triplex` - Triplex
+            * `Fourplex` - Fourplex
+            * `ManufacturedHome` - Manufactured Home
+            * `MobileHome` - Mobile Home
+            * `CooperativeUnit` - Cooperative Unit
+            * `Office` - Office
+            * `Retail` - Retail
+            * `Warehouse` - Warehouse
+            * `Industrial` - Industrial
+            * `MixedUse` - Mixed Use
+            * `SpecialPurpose` - Special Purpose
+            * `Agricultural` - Agricultural
+            * `ResidentialLand` - Residential Land
+            * `CommercialLand` - Commercial Land
+            * `Recreational` - Recreational
+            * `Undeveloped` - Undeveloped
+          oneOf:
+          - $ref: '#/components/schemas/PropertySubTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        unparsed_address:
+          type: string
+          description: RESO UnparsedAddress
+          maxLength: 500
+        street_number:
+          type: string
+          maxLength: 25
+        street_dir_prefix:
+          type: string
+          maxLength: 25
+        street_name:
+          type: string
+          maxLength: 100
+        street_suffix:
+          type: string
+          maxLength: 25
+        street_dir_suffix:
+          type: string
+          maxLength: 25
+        unit_number:
+          type: string
+          maxLength: 25
+        city:
+          type: string
+          maxLength: 100
+        state_or_province:
+          type: string
+          description: RESO StateOrProvince
+          maxLength: 50
+        postal_code:
+          type: string
+          maxLength: 20
+        county_or_parish:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 2
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        bedrooms_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO BedroomsTotal
+        bathrooms_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+          description: RESO BathroomsTotal
+        living_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO LivingArea in square feet
+        living_area_units:
+          type: string
+          description: RESO LivingAreaUnits
+          maxLength: 50
+        lot_size_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,11}(?:\.\d{0,4})?$
+          nullable: true
+          description: RESO LotSizeArea
+        lot_size_units:
+          type: string
+          description: RESO LotSizeUnits
+          maxLength: 50
+        year_built:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO YearBuilt
+        is_fsbo:
+          type: boolean
+        fsbo_owner_name:
+          type: string
+          maxLength: 200
+        fsbo_owner_phone:
+          type: string
+          maxLength: 20
+        fsbo_owner_email:
+          type: string
+          format: email
+          maxLength: 254
+        bathrooms_full:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsFull
+        bathrooms_half:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsHalf
+        stories:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO Stories - number of stories in the property
+        hoa_fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO HOAFee - Homeowners Association fee
+        hoa_fee_frequency:
+          nullable: true
+          description: |-
+            RESO HOAFeeFrequency - frequency of HOA fee
+
+            * `Monthly` - Monthly
+            * `Quarterly` - Quarterly
+            * `Annually` - Annually
+          oneOf:
+          - $ref: '#/components/schemas/HoaFeeFrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        parking_spaces:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO ParkingSpaces - total parking spaces available
+        parking_type:
+          nullable: true
+          description: |-
+            RESO ParkingType - type of parking available
+
+            * `assigned` - Assigned
+            * `garage` - Garage
+            * `covered` - Covered
+            * `open` - Open
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/ParkingTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        zoning_designation:
+          type: string
+          description: RESO ZoningDesignation - zoning classification of the property
+          maxLength: 100
+        pool_features:
+          type: boolean
+          description: Pool availability/features
+        fitness_center:
+          type: boolean
+          description: Fitness center availability
+        elevator_yn:
+          type: boolean
+          description: Elevator availability
+        business_center:
+          type: boolean
+          description: Business center availability
+        concierge:
+          type: boolean
+          description: Concierge service
+        doorman:
+          type: boolean
+          description: Doorman service
+        rooftop_deck:
+          type: boolean
+          description: Rooftop deck availability
+        party_room:
+          type: boolean
+          description: Party/community room
+        guest_parking:
+          type: boolean
+          description: Guest parking availability
+        pet_friendly:
+          type: boolean
+          description: Pet-friendly property
+        bike_storage:
+          type: boolean
+          description: Bike storage availability
+        package_room:
+          type: boolean
+          description: Package receiving room
+        balcony_patio:
+          type: boolean
+          description: Balcony or patio availability
+        storage_unit:
+          type: boolean
+          description: Storage unit availability
+        clubhouse:
+          type: boolean
+          description: Clubhouse availability
+        playground:
+          type: boolean
+          description: Playground availability
+        gated_community:
+          type: boolean
+          description: Gated community
+        security_features:
+          type: boolean
+          description: Security features availability
+        covered_parking:
+          type: boolean
+          description: Covered parking
+        storage_space:
+          type: boolean
+          description: Storage space availability
+        on_site_management:
+          type: boolean
+          description: On-site management
+        package_receiving:
+          type: boolean
+          description: Package receiving service
+        ev_charging:
+          type: boolean
+          description: EV charging stations
+        formatted_address:
+          type: string
+          readOnly: true
+        residential_details:
+          allOf:
+          - $ref: '#/components/schemas/ResidentialDetails'
+          readOnly: true
+        land_details:
+          allOf:
+          - $ref: '#/components/schemas/LandDetails'
+          readOnly: true
+        commercial_details:
+          allOf:
+          - $ref: '#/components/schemas/CommercialDetails'
+          readOnly: true
+        multi_family_details:
+          allOf:
+          - $ref: '#/components/schemas/MultiFamilyDetails'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPropertyCreateUpdate:
+      type: object
+      description: |-
+        Serializer for creating and updating properties.
+        Excludes read-only fields and nested relationships.
+      properties:
+        property_type:
+          allOf:
+          - $ref: '#/components/schemas/PropertyTypeEnum'
+          description: |-
+            RESO PropertyType
+
+            * `Residential` - Residential
+            * `MultiFamily` - Multi-Family
+            * `CommercialSale` - Commercial Sale
+            * `CommercialLease` - Commercial Lease
+            * `Land` - Land
+            * `Rental` - Rental
+            * `ManufacturedHome` - Manufactured Home
+            * `FarmRanch` - Farm Ranch
+        property_sub_type:
+          description: |-
+            RESO PropertySubType
+
+            * `SingleFamilyResidence` - Single Family Residence
+            * `Condominium` - Condominium
+            * `Townhouse` - Townhouse
+            * `Duplex` - Duplex
+            * `Triplex` - Triplex
+            * `Fourplex` - Fourplex
+            * `ManufacturedHome` - Manufactured Home
+            * `MobileHome` - Mobile Home
+            * `CooperativeUnit` - Cooperative Unit
+            * `Office` - Office
+            * `Retail` - Retail
+            * `Warehouse` - Warehouse
+            * `Industrial` - Industrial
+            * `MixedUse` - Mixed Use
+            * `SpecialPurpose` - Special Purpose
+            * `Agricultural` - Agricultural
+            * `ResidentialLand` - Residential Land
+            * `CommercialLand` - Commercial Land
+            * `Recreational` - Recreational
+            * `Undeveloped` - Undeveloped
+          oneOf:
+          - $ref: '#/components/schemas/PropertySubTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        unparsed_address:
+          type: string
+          description: RESO UnparsedAddress
+          maxLength: 500
+        street_number:
+          type: string
+          maxLength: 25
+        street_dir_prefix:
+          type: string
+          maxLength: 25
+        street_name:
+          type: string
+          maxLength: 100
+        street_suffix:
+          type: string
+          maxLength: 25
+        street_dir_suffix:
+          type: string
+          maxLength: 25
+        unit_number:
+          type: string
+          maxLength: 25
+        city:
+          type: string
+          maxLength: 100
+        state_or_province:
+          type: string
+          description: RESO StateOrProvince
+          maxLength: 50
+        postal_code:
+          type: string
+          maxLength: 20
+        county_or_parish:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 2
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        bedrooms_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO BedroomsTotal
+        bathrooms_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+          description: RESO BathroomsTotal
+        living_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO LivingArea in square feet
+        living_area_units:
+          type: string
+          description: RESO LivingAreaUnits
+          maxLength: 50
+        lot_size_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,11}(?:\.\d{0,4})?$
+          nullable: true
+          description: RESO LotSizeArea
+        lot_size_units:
+          type: string
+          description: RESO LotSizeUnits
+          maxLength: 50
+        year_built:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO YearBuilt
+        is_fsbo:
+          type: boolean
+        fsbo_owner_name:
+          type: string
+          maxLength: 200
+        fsbo_owner_phone:
+          type: string
+          maxLength: 20
+        fsbo_owner_email:
+          type: string
+          format: email
+          maxLength: 254
+        bathrooms_full:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsFull
+        bathrooms_half:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsHalf
+        stories:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO Stories - number of stories in the property
+        hoa_fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO HOAFee - Homeowners Association fee
+        hoa_fee_frequency:
+          nullable: true
+          description: |-
+            RESO HOAFeeFrequency - frequency of HOA fee
+
+            * `Monthly` - Monthly
+            * `Quarterly` - Quarterly
+            * `Annually` - Annually
+          oneOf:
+          - $ref: '#/components/schemas/HoaFeeFrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        parking_spaces:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO ParkingSpaces - total parking spaces available
+        parking_type:
+          nullable: true
+          description: |-
+            RESO ParkingType - type of parking available
+
+            * `assigned` - Assigned
+            * `garage` - Garage
+            * `covered` - Covered
+            * `open` - Open
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/ParkingTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        zoning_designation:
+          type: string
+          description: RESO ZoningDesignation - zoning classification of the property
+          maxLength: 100
+        pool_features:
+          type: boolean
+          description: Pool availability/features
+        fitness_center:
+          type: boolean
+          description: Fitness center availability
+        elevator_yn:
+          type: boolean
+          description: Elevator availability
+        business_center:
+          type: boolean
+          description: Business center availability
+        concierge:
+          type: boolean
+          description: Concierge service
+        doorman:
+          type: boolean
+          description: Doorman service
+        rooftop_deck:
+          type: boolean
+          description: Rooftop deck availability
+        party_room:
+          type: boolean
+          description: Party/community room
+        guest_parking:
+          type: boolean
+          description: Guest parking availability
+        pet_friendly:
+          type: boolean
+          description: Pet-friendly property
+        bike_storage:
+          type: boolean
+          description: Bike storage availability
+        package_room:
+          type: boolean
+          description: Package receiving room
+        balcony_patio:
+          type: boolean
+          description: Balcony or patio availability
+        storage_unit:
+          type: boolean
+          description: Storage unit availability
+        clubhouse:
+          type: boolean
+          description: Clubhouse availability
+        playground:
+          type: boolean
+          description: Playground availability
+        gated_community:
+          type: boolean
+          description: Gated community
+        security_features:
+          type: boolean
+          description: Security features availability
+        covered_parking:
+          type: boolean
+          description: Covered parking
+        storage_space:
+          type: boolean
+          description: Storage space availability
+        on_site_management:
+          type: boolean
+          description: On-site management
+        package_receiving:
+          type: boolean
+          description: Package receiving service
+        ev_charging:
+          type: boolean
+          description: EV charging stations
+    PatchedShowing:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          description: The date and time of the showing
+        duration:
+          type: string
+          description: Duration of the showing in minutes
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ShowingStatusEnum'
+          description: |-
+            Current status of the showing
+
+            * `Scheduled` - Scheduled
+            * `Confirmed` - Confirmed
+            * `Completed` - Completed
+            * `Canceled` - Canceled
+            * `No Show` - No Show
+        type:
+          allOf:
+          - $ref: '#/components/schemas/TypeEnum'
+          description: |-
+            Type of showing (In Person, Virtual, Open House, Broker Preview)
+
+            * `In Person` - In Person
+            * `Virtual` - Virtual
+            * `Open House` - Open House
+            * `Broker Preview` - Broker Preview
+        agent:
+          type: string
+          readOnly: true
+        client_name:
+          type: string
+          description: Name of the client for this showing
+          maxLength: 100
+        client_phone:
+          type: string
+          description: Phone number of the client for this showing
+          maxLength: 20
+        client_email:
+          type: string
+          format: email
+          description: Email address of the client for this showing
+          maxLength: 254
+        is_prequalified:
+          type: boolean
+          description: Indicates if the client is prequalified for this showing
+        feedback_requested:
+          type: boolean
+          description: Indicates if feedback is requested from the client after the
+            showing
+        feedback_received:
+          type: boolean
+          description: Indicates if feedback has been received from the client
+        feedback_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time when feedback was received
+        property_condition_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's condition (1-5 scale)
+        location_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's location (1-5 scale)
+        price_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's price (1-5 scale)
+        overall_interest_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Overall interest rating in the property (1-5 scale)
+        likes:
+          type: string
+          description: What the client liked about the property
+        dislikes:
+          type: string
+          description: What the client disliked about the property
+        general_comments:
+          type: string
+          description: General comments from the client about the property
+        interested_in_offers:
+          type: boolean
+          description: Indicates if the client is interested in making an offer on
+            the property
+        followup_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time for follow-up with the client after the showing
+        access_instructions:
+          type: string
+          description: Instructions for accessing the property during the showing
+        lockbox_code:
+          type: string
+          description: Lockbox code for accessing the property
+          maxLength: 20
+        notify_listing_agent:
+          type: boolean
+          description: Indicates if the listing agent should be notified of this showing
+        notify_seller:
+          type: boolean
+          description: Indicates if the seller should be notified of this showing
+        showing_property:
+          type: string
+          readOnly: true
+        listing:
+          type: integer
+          nullable: true
+          description: The listing associated with this showing
+    PatchedTask:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        contact:
+          type: string
+        contact_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          description: Title of the task
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+          description: Detailed description of the task
+        due_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: When this task is due
+        priority:
+          nullable: true
+          description: |-
+            Priority level of the task
+
+            * `low` - Low
+            * `medium` - Medium
+            * `high` - High
+          oneOf:
+          - $ref: '#/components/schemas/PriorityEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TaskStatusEnum'
+          description: |-
+            Current status of the task
+
+            * `backlog` - Backlog
+            * `pending` - Pending
+            * `completed` - Completed
+            * `cancelled` - Cancelled
+        task_type:
+          nullable: true
+          description: |-
+            Type of task
+
+            * `call` - Call
+            * `email` - Email
+            * `meeting` - Meeting
+            * `showing` - Showing
+            * `follow_up` - Follow Up
+            * `other` - Other
+          oneOf:
+          - $ref: '#/components/schemas/TaskTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: When this task was completed
+        completed_by:
+          type: string
+          readOnly: true
+        completed_by_name:
+          type: string
+          readOnly: true
+        is_overdue:
+          type: string
+          readOnly: true
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 255
+        content:
+          type: string
+        user:
+          type: integer
+          readOnly: true
+      required:
+      - content
+      - id
+      - title
+      - user
+    PriorityEnum:
+      enum:
+      - low
+      - medium
+      - high
+      type: string
+      description: |-
+        * `low` - Low
+        * `medium` - Medium
+        * `high` - High
+    Property:
+      type: object
+      description: Serializer for the Property model with RESO compliance.
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        property_type:
+          allOf:
+          - $ref: '#/components/schemas/PropertyTypeEnum'
+          description: |-
+            RESO PropertyType
+
+            * `Residential` - Residential
+            * `MultiFamily` - Multi-Family
+            * `CommercialSale` - Commercial Sale
+            * `CommercialLease` - Commercial Lease
+            * `Land` - Land
+            * `Rental` - Rental
+            * `ManufacturedHome` - Manufactured Home
+            * `FarmRanch` - Farm Ranch
+        property_sub_type:
+          description: |-
+            RESO PropertySubType
+
+            * `SingleFamilyResidence` - Single Family Residence
+            * `Condominium` - Condominium
+            * `Townhouse` - Townhouse
+            * `Duplex` - Duplex
+            * `Triplex` - Triplex
+            * `Fourplex` - Fourplex
+            * `ManufacturedHome` - Manufactured Home
+            * `MobileHome` - Mobile Home
+            * `CooperativeUnit` - Cooperative Unit
+            * `Office` - Office
+            * `Retail` - Retail
+            * `Warehouse` - Warehouse
+            * `Industrial` - Industrial
+            * `MixedUse` - Mixed Use
+            * `SpecialPurpose` - Special Purpose
+            * `Agricultural` - Agricultural
+            * `ResidentialLand` - Residential Land
+            * `CommercialLand` - Commercial Land
+            * `Recreational` - Recreational
+            * `Undeveloped` - Undeveloped
+          oneOf:
+          - $ref: '#/components/schemas/PropertySubTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        unparsed_address:
+          type: string
+          description: RESO UnparsedAddress
+          maxLength: 500
+        street_number:
+          type: string
+          maxLength: 25
+        street_dir_prefix:
+          type: string
+          maxLength: 25
+        street_name:
+          type: string
+          maxLength: 100
+        street_suffix:
+          type: string
+          maxLength: 25
+        street_dir_suffix:
+          type: string
+          maxLength: 25
+        unit_number:
+          type: string
+          maxLength: 25
+        city:
+          type: string
+          maxLength: 100
+        state_or_province:
+          type: string
+          description: RESO StateOrProvince
+          maxLength: 50
+        postal_code:
+          type: string
+          maxLength: 20
+        county_or_parish:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 2
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        bedrooms_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO BedroomsTotal
+        bathrooms_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+          description: RESO BathroomsTotal
+        living_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO LivingArea in square feet
+        living_area_units:
+          type: string
+          description: RESO LivingAreaUnits
+          maxLength: 50
+        lot_size_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,11}(?:\.\d{0,4})?$
+          nullable: true
+          description: RESO LotSizeArea
+        lot_size_units:
+          type: string
+          description: RESO LotSizeUnits
+          maxLength: 50
+        year_built:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO YearBuilt
+        is_fsbo:
+          type: boolean
+        fsbo_owner_name:
+          type: string
+          maxLength: 200
+        fsbo_owner_phone:
+          type: string
+          maxLength: 20
+        fsbo_owner_email:
+          type: string
+          format: email
+          maxLength: 254
+        bathrooms_full:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsFull
+        bathrooms_half:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsHalf
+        stories:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO Stories - number of stories in the property
+        hoa_fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO HOAFee - Homeowners Association fee
+        hoa_fee_frequency:
+          nullable: true
+          description: |-
+            RESO HOAFeeFrequency - frequency of HOA fee
+
+            * `Monthly` - Monthly
+            * `Quarterly` - Quarterly
+            * `Annually` - Annually
+          oneOf:
+          - $ref: '#/components/schemas/HoaFeeFrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        parking_spaces:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO ParkingSpaces - total parking spaces available
+        parking_type:
+          nullable: true
+          description: |-
+            RESO ParkingType - type of parking available
+
+            * `assigned` - Assigned
+            * `garage` - Garage
+            * `covered` - Covered
+            * `open` - Open
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/ParkingTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        zoning_designation:
+          type: string
+          description: RESO ZoningDesignation - zoning classification of the property
+          maxLength: 100
+        pool_features:
+          type: boolean
+          description: Pool availability/features
+        fitness_center:
+          type: boolean
+          description: Fitness center availability
+        elevator_yn:
+          type: boolean
+          description: Elevator availability
+        business_center:
+          type: boolean
+          description: Business center availability
+        concierge:
+          type: boolean
+          description: Concierge service
+        doorman:
+          type: boolean
+          description: Doorman service
+        rooftop_deck:
+          type: boolean
+          description: Rooftop deck availability
+        party_room:
+          type: boolean
+          description: Party/community room
+        guest_parking:
+          type: boolean
+          description: Guest parking availability
+        pet_friendly:
+          type: boolean
+          description: Pet-friendly property
+        bike_storage:
+          type: boolean
+          description: Bike storage availability
+        package_room:
+          type: boolean
+          description: Package receiving room
+        balcony_patio:
+          type: boolean
+          description: Balcony or patio availability
+        storage_unit:
+          type: boolean
+          description: Storage unit availability
+        clubhouse:
+          type: boolean
+          description: Clubhouse availability
+        playground:
+          type: boolean
+          description: Playground availability
+        gated_community:
+          type: boolean
+          description: Gated community
+        security_features:
+          type: boolean
+          description: Security features availability
+        covered_parking:
+          type: boolean
+          description: Covered parking
+        storage_space:
+          type: boolean
+          description: Storage space availability
+        on_site_management:
+          type: boolean
+          description: On-site management
+        package_receiving:
+          type: boolean
+          description: Package receiving service
+        ev_charging:
+          type: boolean
+          description: EV charging stations
+        formatted_address:
+          type: string
+          readOnly: true
+        residential_details:
+          allOf:
+          - $ref: '#/components/schemas/ResidentialDetails'
+          readOnly: true
+        land_details:
+          allOf:
+          - $ref: '#/components/schemas/LandDetails'
+          readOnly: true
+        commercial_details:
+          allOf:
+          - $ref: '#/components/schemas/CommercialDetails'
+          readOnly: true
+        multi_family_details:
+          allOf:
+          - $ref: '#/components/schemas/MultiFamilyDetails'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - city
+      - commercial_details
+      - created_at
+      - formatted_address
+      - land_details
+      - multi_family_details
+      - postal_code
+      - property_type
+      - residential_details
+      - state_or_province
+      - updated_at
+      - uuid
+    PropertyCreateUpdate:
+      type: object
+      description: |-
+        Serializer for creating and updating properties.
+        Excludes read-only fields and nested relationships.
+      properties:
+        property_type:
+          allOf:
+          - $ref: '#/components/schemas/PropertyTypeEnum'
+          description: |-
+            RESO PropertyType
+
+            * `Residential` - Residential
+            * `MultiFamily` - Multi-Family
+            * `CommercialSale` - Commercial Sale
+            * `CommercialLease` - Commercial Lease
+            * `Land` - Land
+            * `Rental` - Rental
+            * `ManufacturedHome` - Manufactured Home
+            * `FarmRanch` - Farm Ranch
+        property_sub_type:
+          description: |-
+            RESO PropertySubType
+
+            * `SingleFamilyResidence` - Single Family Residence
+            * `Condominium` - Condominium
+            * `Townhouse` - Townhouse
+            * `Duplex` - Duplex
+            * `Triplex` - Triplex
+            * `Fourplex` - Fourplex
+            * `ManufacturedHome` - Manufactured Home
+            * `MobileHome` - Mobile Home
+            * `CooperativeUnit` - Cooperative Unit
+            * `Office` - Office
+            * `Retail` - Retail
+            * `Warehouse` - Warehouse
+            * `Industrial` - Industrial
+            * `MixedUse` - Mixed Use
+            * `SpecialPurpose` - Special Purpose
+            * `Agricultural` - Agricultural
+            * `ResidentialLand` - Residential Land
+            * `CommercialLand` - Commercial Land
+            * `Recreational` - Recreational
+            * `Undeveloped` - Undeveloped
+          oneOf:
+          - $ref: '#/components/schemas/PropertySubTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        unparsed_address:
+          type: string
+          description: RESO UnparsedAddress
+          maxLength: 500
+        street_number:
+          type: string
+          maxLength: 25
+        street_dir_prefix:
+          type: string
+          maxLength: 25
+        street_name:
+          type: string
+          maxLength: 100
+        street_suffix:
+          type: string
+          maxLength: 25
+        street_dir_suffix:
+          type: string
+          maxLength: 25
+        unit_number:
+          type: string
+          maxLength: 25
+        city:
+          type: string
+          maxLength: 100
+        state_or_province:
+          type: string
+          description: RESO StateOrProvince
+          maxLength: 50
+        postal_code:
+          type: string
+          maxLength: 20
+        county_or_parish:
+          type: string
+          maxLength: 100
+        country:
+          type: string
+          maxLength: 2
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        bedrooms_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO BedroomsTotal
+        bathrooms_total:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+          description: RESO BathroomsTotal
+        living_area:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO LivingArea in square feet
+        living_area_units:
+          type: string
+          description: RESO LivingAreaUnits
+          maxLength: 50
+        lot_size_area:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,11}(?:\.\d{0,4})?$
+          nullable: true
+          description: RESO LotSizeArea
+        lot_size_units:
+          type: string
+          description: RESO LotSizeUnits
+          maxLength: 50
+        year_built:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: RESO YearBuilt
+        is_fsbo:
+          type: boolean
+        fsbo_owner_name:
+          type: string
+          maxLength: 200
+        fsbo_owner_phone:
+          type: string
+          maxLength: 20
+        fsbo_owner_email:
+          type: string
+          format: email
+          maxLength: 254
+        bathrooms_full:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsFull
+        bathrooms_half:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO BathroomsHalf
+        stories:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO Stories - number of stories in the property
+        hoa_fee:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+          description: RESO HOAFee - Homeowners Association fee
+        hoa_fee_frequency:
+          nullable: true
+          description: |-
+            RESO HOAFeeFrequency - frequency of HOA fee
+
+            * `Monthly` - Monthly
+            * `Quarterly` - Quarterly
+            * `Annually` - Annually
+          oneOf:
+          - $ref: '#/components/schemas/HoaFeeFrequencyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        parking_spaces:
+          type: integer
+          maximum: 32767
+          minimum: -32768
+          nullable: true
+          description: RESO ParkingSpaces - total parking spaces available
+        parking_type:
+          nullable: true
+          description: |-
+            RESO ParkingType - type of parking available
+
+            * `assigned` - Assigned
+            * `garage` - Garage
+            * `covered` - Covered
+            * `open` - Open
+            * `none` - None
+          oneOf:
+          - $ref: '#/components/schemas/ParkingTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        zoning_designation:
+          type: string
+          description: RESO ZoningDesignation - zoning classification of the property
+          maxLength: 100
+        pool_features:
+          type: boolean
+          description: Pool availability/features
+        fitness_center:
+          type: boolean
+          description: Fitness center availability
+        elevator_yn:
+          type: boolean
+          description: Elevator availability
+        business_center:
+          type: boolean
+          description: Business center availability
+        concierge:
+          type: boolean
+          description: Concierge service
+        doorman:
+          type: boolean
+          description: Doorman service
+        rooftop_deck:
+          type: boolean
+          description: Rooftop deck availability
+        party_room:
+          type: boolean
+          description: Party/community room
+        guest_parking:
+          type: boolean
+          description: Guest parking availability
+        pet_friendly:
+          type: boolean
+          description: Pet-friendly property
+        bike_storage:
+          type: boolean
+          description: Bike storage availability
+        package_room:
+          type: boolean
+          description: Package receiving room
+        balcony_patio:
+          type: boolean
+          description: Balcony or patio availability
+        storage_unit:
+          type: boolean
+          description: Storage unit availability
+        clubhouse:
+          type: boolean
+          description: Clubhouse availability
+        playground:
+          type: boolean
+          description: Playground availability
+        gated_community:
+          type: boolean
+          description: Gated community
+        security_features:
+          type: boolean
+          description: Security features availability
+        covered_parking:
+          type: boolean
+          description: Covered parking
+        storage_space:
+          type: boolean
+          description: Storage space availability
+        on_site_management:
+          type: boolean
+          description: On-site management
+        package_receiving:
+          type: boolean
+          description: Package receiving service
+        ev_charging:
+          type: boolean
+          description: EV charging stations
+      required:
+      - city
+      - postal_code
+      - property_type
+      - state_or_province
+    PropertySubTypeEnum:
+      enum:
+      - SingleFamilyResidence
+      - Condominium
+      - Townhouse
+      - Duplex
+      - Triplex
+      - Fourplex
+      - ManufacturedHome
+      - MobileHome
+      - CooperativeUnit
+      - Office
+      - Retail
+      - Warehouse
+      - Industrial
+      - MixedUse
+      - SpecialPurpose
+      - Agricultural
+      - ResidentialLand
+      - CommercialLand
+      - Recreational
+      - Undeveloped
+      type: string
+      description: |-
+        * `SingleFamilyResidence` - Single Family Residence
+        * `Condominium` - Condominium
+        * `Townhouse` - Townhouse
+        * `Duplex` - Duplex
+        * `Triplex` - Triplex
+        * `Fourplex` - Fourplex
+        * `ManufacturedHome` - Manufactured Home
+        * `MobileHome` - Mobile Home
+        * `CooperativeUnit` - Cooperative Unit
+        * `Office` - Office
+        * `Retail` - Retail
+        * `Warehouse` - Warehouse
+        * `Industrial` - Industrial
+        * `MixedUse` - Mixed Use
+        * `SpecialPurpose` - Special Purpose
+        * `Agricultural` - Agricultural
+        * `ResidentialLand` - Residential Land
+        * `CommercialLand` - Commercial Land
+        * `Recreational` - Recreational
+        * `Undeveloped` - Undeveloped
+    PropertyTypeEnum:
+      enum:
+      - Residential
+      - MultiFamily
+      - CommercialSale
+      - CommercialLease
+      - Land
+      - Rental
+      - ManufacturedHome
+      - FarmRanch
+      type: string
+      description: |-
+        * `Residential` - Residential
+        * `MultiFamily` - Multi-Family
+        * `CommercialSale` - Commercial Sale
+        * `CommercialLease` - Commercial Lease
+        * `Land` - Land
+        * `Rental` - Rental
+        * `ManufacturedHome` - Manufactured Home
+        * `FarmRanch` - Farm Ranch
+    Register:
+      type: object
+      properties:
+        username:
+          type: string
+          maxLength: 150
+          minLength: 1
+        email:
+          type: string
+          format: email
+        password1:
+          type: string
+          writeOnly: true
+        password2:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password1
+      - password2
+    ResendEmailVerification:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    ResidentialDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        garage_spaces:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,2}(?:\.\d{0,1})?$
+          nullable: true
+        fireplaces_total:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+        cooling:
+          type: string
+          maxLength: 100
+        heating:
+          type: string
+          maxLength: 100
+        water_source:
+          type: string
+          maxLength: 50
+        sewer:
+          type: string
+          maxLength: 50
+        flooring:
+          type: string
+          maxLength: 100
+        roof:
+          type: string
+          maxLength: 100
+        view:
+          type: string
+          maxLength: 100
+        basement_yn:
+          type: boolean
+          description: Has basement (Yes/No)
+        basement_finished:
+          type: boolean
+          description: Is basement finished
+        foundation_type:
+          description: |-
+            Type of foundation
+
+            * `slab` - Slab
+            * `crawl_space` - Crawl Space
+            * `basement` - Basement
+            * `pier_beam` - Pier Beam
+          oneOf:
+          - $ref: '#/components/schemas/FoundationTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        electric_service:
+          type: string
+          description: Electric service amperage
+          maxLength: 50
+        floor_number:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+          nullable: true
+          description: Floor number for condos/apartments
+        pool:
+          type: boolean
+          description: Pool availability
+        spa_hot_tub:
+          type: boolean
+          description: Spa/Hot Tub availability
+        fireplace:
+          type: boolean
+          description: Fireplace availability
+        solar_panels:
+          type: boolean
+          description: Solar panels installed
+        security_system:
+          type: boolean
+          description: Security system installed
+        smart_home:
+          type: boolean
+          description: Smart home features
+        wine_cellar:
+          type: boolean
+          description: Wine cellar availability
+        home_theater:
+          type: boolean
+          description: Home theater room
+        guest_house:
+          type: boolean
+          description: Guest house on property
+        workshop:
+          type: boolean
+          description: Workshop/garage workspace
+        rv_parking:
+          type: boolean
+          description: RV parking availability
+        waterfront:
+          type: boolean
+          description: Waterfront property
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - updated_at
+      - uuid
+    RestAuthDetail:
+      type: object
+      properties:
+        detail:
+          type: string
+          readOnly: true
+      required:
+      - detail
+    Showing:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          description: The date and time of the showing
+        duration:
+          type: string
+          description: Duration of the showing in minutes
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ShowingStatusEnum'
+          description: |-
+            Current status of the showing
+
+            * `Scheduled` - Scheduled
+            * `Confirmed` - Confirmed
+            * `Completed` - Completed
+            * `Canceled` - Canceled
+            * `No Show` - No Show
+        type:
+          allOf:
+          - $ref: '#/components/schemas/TypeEnum'
+          description: |-
+            Type of showing (In Person, Virtual, Open House, Broker Preview)
+
+            * `In Person` - In Person
+            * `Virtual` - Virtual
+            * `Open House` - Open House
+            * `Broker Preview` - Broker Preview
+        agent:
+          type: string
+          readOnly: true
+        client_name:
+          type: string
+          description: Name of the client for this showing
+          maxLength: 100
+        client_phone:
+          type: string
+          description: Phone number of the client for this showing
+          maxLength: 20
+        client_email:
+          type: string
+          format: email
+          description: Email address of the client for this showing
+          maxLength: 254
+        is_prequalified:
+          type: boolean
+          description: Indicates if the client is prequalified for this showing
+        feedback_requested:
+          type: boolean
+          description: Indicates if feedback is requested from the client after the
+            showing
+        feedback_received:
+          type: boolean
+          description: Indicates if feedback has been received from the client
+        feedback_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time when feedback was received
+        property_condition_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's condition (1-5 scale)
+        location_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's location (1-5 scale)
+        price_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Rating of the property's price (1-5 scale)
+        overall_interest_rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+          nullable: true
+          description: Overall interest rating in the property (1-5 scale)
+        likes:
+          type: string
+          description: What the client liked about the property
+        dislikes:
+          type: string
+          description: What the client disliked about the property
+        general_comments:
+          type: string
+          description: General comments from the client about the property
+        interested_in_offers:
+          type: boolean
+          description: Indicates if the client is interested in making an offer on
+            the property
+        followup_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time for follow-up with the client after the showing
+        access_instructions:
+          type: string
+          description: Instructions for accessing the property during the showing
+        lockbox_code:
+          type: string
+          description: Lockbox code for accessing the property
+          maxLength: 20
+        notify_listing_agent:
+          type: boolean
+          description: Indicates if the listing agent should be notified of this showing
+        notify_seller:
+          type: boolean
+          description: Indicates if the seller should be notified of this showing
+        showing_property:
+          type: string
+          readOnly: true
+        listing:
+          type: integer
+          nullable: true
+          description: The listing associated with this showing
+      required:
+      - agent
+      - created_at
+      - date
+      - duration
+      - showing_property
+      - updated_at
+      - uuid
+    ShowingStatusEnum:
+      enum:
+      - Scheduled
+      - Confirmed
+      - Completed
+      - Canceled
+      - No Show
+      type: string
+      description: |-
+        * `Scheduled` - Scheduled
+        * `Confirmed` - Confirmed
+        * `Completed` - Completed
+        * `Canceled` - Canceled
+        * `No Show` - No Show
+    Task:
+      type: object
+      properties:
+        uuid:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        contact:
+          type: string
+        contact_name:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          description: Title of the task
+          maxLength: 255
+        description:
+          type: string
+          nullable: true
+          description: Detailed description of the task
+        due_date:
+          type: string
+          format: date-time
+          nullable: true
+          description: When this task is due
+        priority:
+          nullable: true
+          description: |-
+            Priority level of the task
+
+            * `low` - Low
+            * `medium` - Medium
+            * `high` - High
+          oneOf:
+          - $ref: '#/components/schemas/PriorityEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        status:
+          allOf:
+          - $ref: '#/components/schemas/TaskStatusEnum'
+          description: |-
+            Current status of the task
+
+            * `backlog` - Backlog
+            * `pending` - Pending
+            * `completed` - Completed
+            * `cancelled` - Cancelled
+        task_type:
+          nullable: true
+          description: |-
+            Type of task
+
+            * `call` - Call
+            * `email` - Email
+            * `meeting` - Meeting
+            * `showing` - Showing
+            * `follow_up` - Follow Up
+            * `other` - Other
+          oneOf:
+          - $ref: '#/components/schemas/TaskTypeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          description: When this task was completed
+        completed_by:
+          type: string
+          readOnly: true
+        completed_by_name:
+          type: string
+          readOnly: true
+        is_overdue:
+          type: string
+          readOnly: true
+      required:
+      - completed_at
+      - completed_by
+      - completed_by_name
+      - contact
+      - contact_name
+      - created_at
+      - is_overdue
+      - title
+      - updated_at
+      - uuid
+    TaskStatusEnum:
+      enum:
+      - backlog
+      - pending
+      - completed
+      - cancelled
+      type: string
+      description: |-
+        * `backlog` - Backlog
+        * `pending` - Pending
+        * `completed` - Completed
+        * `cancelled` - Cancelled
+    TaskTypeEnum:
+      enum:
+      - call
+      - email
+      - meeting
+      - showing
+      - follow_up
+      - other
+      type: string
+      description: |-
+        * `call` - Call
+        * `email` - Email
+        * `meeting` - Meeting
+        * `showing` - Showing
+        * `follow_up` - Follow Up
+        * `other` - Other
+    TypeEnum:
+      enum:
+      - In Person
+      - Virtual
+      - Open House
+      - Broker Preview
+      type: string
+      description: |-
+        * `In Person` - In Person
+        * `Virtual` - Virtual
+        * `Open House` - Open House
+        * `Broker Preview` - Broker Preview
+    UtilitiesAvailableEnum:
+      enum:
+      - all
+      - electric_only
+      - electric_water
+      - none
+      type: string
+      description: |-
+        * `all` - All
+        * `electric_only` - Electric Only
+        * `electric_water` - Electric & Water
+        * `none` - None
+    VerifyEmail:
+      type: object
+      properties:
+        key:
+          type: string
+          writeOnly: true
+      required:
+      - key
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

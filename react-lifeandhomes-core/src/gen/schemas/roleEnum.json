@@ -1,0 +1,1 @@
+{"enum":["agent_subscriber","broker"],"type":"string","description":"* `agent_subscriber` - Agent Subscriber\n* `broker` - Broker","x-readme-ref-name":"RoleEnum"}

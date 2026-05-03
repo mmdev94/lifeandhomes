@@ -1,0 +1,1 @@
+{"enum":["Main Office","Branch Office","Franchise","Independent"],"type":"string","description":"* `Main Office` - Main Office\n* `Branch Office` - Branch Office\n* `Franchise` - Franchise\n* `Independent` - Independent","x-readme-ref-name":"OfficeTypeEnum"}

@@ -1,0 +1,1 @@
+{"enum":["Exclusive Right to Sell","Exclusive Agency","Open Listing","Net Listing","Other"],"type":"string","description":"* `Exclusive Right to Sell` - Exclusive Right to Sell\n* `Exclusive Agency` - Exclusive Agency\n* `Open Listing` - Open Listing\n* `Net Listing` - Net Listing\n* `Other` - Other","x-readme-ref-name":"ListingAgreementTypeEnum"}

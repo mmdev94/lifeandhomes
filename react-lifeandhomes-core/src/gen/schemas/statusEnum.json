@@ -1,0 +1,1 @@
+{"enum":["Scheduled","Confirmed","Completed","Canceled","No Show"],"type":"string","description":"* `Scheduled` - Scheduled\n* `Confirmed` - Confirmed\n* `Completed` - Completed\n* `Canceled` - Canceled\n* `No Show` - No Show","x-readme-ref-name":"StatusEnum"}

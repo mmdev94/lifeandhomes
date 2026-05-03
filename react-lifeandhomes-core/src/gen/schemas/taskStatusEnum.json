@@ -1,0 +1,1 @@
+{"enum":["backlog","pending","completed","cancelled"],"type":"string","description":"* `backlog` - Backlog\n* `pending` - Pending\n* `completed` - Completed\n* `cancelled` - Cancelled","x-readme-ref-name":"TaskStatusEnum"}

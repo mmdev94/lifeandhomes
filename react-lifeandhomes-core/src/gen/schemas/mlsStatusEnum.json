@@ -1,0 +1,1 @@
+{"enum":["Active","Contingent","Pending","Sold","Withdrawn","Expired","Canceled","Coming Soon"],"type":"string","description":"* `Active` - Active\n* `Contingent` - Contingent\n* `Pending` - Pending\n* `Sold` - Sold\n* `Withdrawn` - Withdrawn\n* `Expired` - Expired\n* `Canceled` - Canceled\n* `Coming Soon` - Coming Soon","x-readme-ref-name":"MlsStatusEnum"}

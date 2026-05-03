@@ -1,0 +1,1 @@
+{"enum":["slab","crawl_space","basement","pier_beam"],"type":"string","description":"* `slab` - Slab\n* `crawl_space` - Crawl Space\n* `basement` - Basement\n* `pier_beam` - Pier Beam","x-readme-ref-name":"FoundationTypeEnum"}

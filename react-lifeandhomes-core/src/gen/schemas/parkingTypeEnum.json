@@ -1,0 +1,1 @@
+{"enum":["assigned","garage","covered","open","none"],"type":"string","description":"* `assigned` - Assigned\n* `garage` - Garage\n* `covered` - Covered\n* `open` - Open\n* `none` - None","x-readme-ref-name":"ParkingTypeEnum"}

@@ -1,0 +1,3 @@
+name: lifeandhomes-bootstrap
+runtime: python
+description: Bootstrap infrastructure for GitHub Actions CI/CD

@@ -1,0 +1,1 @@
+{"enum":["status_updated","email_updated","phone_updated"],"type":"string","description":"* `status_updated` - Status Updated\n* `email_updated` - Email Updated\n* `phone_updated` - Phone Updated","x-readme-ref-name":"ChangeTypeEnum"}

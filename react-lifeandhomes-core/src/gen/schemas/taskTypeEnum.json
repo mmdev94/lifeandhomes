@@ -1,0 +1,1 @@
+{"enum":["call","email","meeting","showing","follow_up","other"],"type":"string","description":"* `call` - Call\n* `email` - Email\n* `meeting` - Meeting\n* `showing` - Showing\n* `follow_up` - Follow Up\n* `other` - Other","x-readme-ref-name":"TaskTypeEnum"}

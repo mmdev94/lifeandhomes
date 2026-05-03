@@ -1,0 +1,1 @@
+{"enum":["new","qualified","viewing","negotiating","closed","lost"],"type":"string","description":"* `new` - New\n* `qualified` - Qualified\n* `viewing` - Viewing\n* `negotiating` - Negotiating\n* `closed` - Closed\n* `lost` - Lost","x-readme-ref-name":"LeadStatusEnum"}
